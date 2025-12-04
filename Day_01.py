@@ -1,7 +1,6 @@
 from pathlib import Path
 
 data_file = Path(__file__).resolve().parent / "inputs/Day_01.txt"
-print("Opening:", data_file)
 with data_file.open() as file:
     data = file.read().strip().splitlines()
 

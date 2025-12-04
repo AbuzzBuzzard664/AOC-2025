@@ -1,14 +1,14 @@
 from pathlib import Path
-import numpy as np
 
 data_file = Path(__file__).resolve().parent / "inputs/Day_02.txt"
-print("Opening:", data_file)
 with data_file.open() as file:
     data = file.read().strip().split(',')
+
 
 res_1 = 0
 res_2 = 0
 for line in data:
+    print(line, end = ': ')
     first, last = line.split('-')
     first = int(first)
     last = int(last)
@@ -28,6 +28,7 @@ for line in data:
                 if len(set(parts)) == 1:
                    if i not in repeating_numbers_2:
                         repeating_numbers_2.append(i)
+    print(sum(repeating_numbers_1))
     res_1 += sum(repeating_numbers_1)
     res_2 += sum(repeating_numbers_2)
 
